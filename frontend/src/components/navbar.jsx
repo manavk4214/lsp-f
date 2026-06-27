@@ -23,7 +23,7 @@ export default function Navbar() {
               About
             </Link>
           </li>
-          <li></li>
+          <button>Sign Up</button>
         </ul>
       </div>
     </nav>
