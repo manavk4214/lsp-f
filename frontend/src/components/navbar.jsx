@@ -10,20 +10,19 @@ export default function Navbar() {
         <ul>
           <li>
             <Link to="/cources" className="nav_links">
-              Cources
+              Courses
             </Link>
           </li>
-          <li>
-            <Link to="/contact" className="nav_links">
-              Contact
-            </Link>
-          </li>
-          <li>
-            <Link to="/about" className="nav_links">
-              About
-            </Link>
-          </li>
-          <button>Sign Up</button>
+          <button className="started">
+            Get Started
+            <span>
+              <img
+                className="button_icon"
+                src="https://img.icons8.com/F5F4EB/right"
+                alt="blue search icon"
+              ></img>
+            </span>
+          </button>
         </ul>
       </div>
     </nav>

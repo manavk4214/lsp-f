@@ -1,5 +1,6 @@
 import Navbar from "../components/navbar";
-
+import Card from "../components/p_card";
+import thumb from "../assets/thumb.jpeg";
 const techStack = [
   { name: "React", slug: "react", color: "D85A30" },
   { name: "Node.js", slug: "nodedotjs", color: "1D9E75" },
@@ -12,28 +13,28 @@ export default function Home() {
       <Navbar></Navbar>
       <div className="hero">
         <h1 className="hero_heading">
-          Learning for
-          <span className="accent-letter"> X</span>tra factor
+          Learning with
+          <span className="accent-letter"> X</span>perience
         </h1>
-
-        <div className="carousal-tray">
-          <div className="carousal-track">
-            {techStack.map((tech) => (
-              <img
-                key={`a-${tech.slug}`}
-                src={`https://cdn.simpleicons.org/${tech.slug}/${tech.color}`}
-                alt={tech.name}
-                className="carousal-icon"
-              />
-            ))}
-            {techStack.map((tech) => (
-              <img
-                key={`b-${tech.slug}`}
-                src={`https://cdn.simpleicons.org/${tech.slug}/${tech.color}`}
-                alt={tech.name}
-                className="carousal-icon"
-              />
-            ))}
+        <h3>Learn practical skills, not just theory</h3>
+        <div className="feat">
+          <h2>Featured Courses</h2>
+          <div className="card_container">
+            <Card
+              url={thumb}
+              title="Python programming"
+              tutor="John Doe"
+            ></Card>
+            <Card
+              url={thumb}
+              title="Python programming"
+              tutor="John Doe"
+            ></Card>
+            <Card
+              url={thumb}
+              title="Python programming"
+              tutor="John Doe"
+            ></Card>
           </div>
         </div>
       </div>
