@@ -1,6 +1,11 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 export default function Navbar() {
+  const navigate = useNavigate();
+  const loginredirect = () => {
+    navigate("/login");
+  }
+
   return (
     <nav>
       <div className="nav_main">
@@ -13,7 +18,8 @@ export default function Navbar() {
               Courses
             </Link>
           </li>
-          <button className="started">
+
+          <button className="started" onClick={loginredirect}>
             Get Started
             <span>
               <img
