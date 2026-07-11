@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 
-const base_url = "http://192.168.1.16:8001/auth/api/";
+const base_url = "http://localhost:8001/auth/";
 export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [email,setEmail]=useState("login")
+  const navigate = useNavigate();
+  const [email,setEmail]=useState("")
   const [activeTab, setActiveTab] = useState("login");
 
 
@@ -23,9 +25,14 @@ export default function Login() {
         });
 
         const data = await response.json();
-        console.log(data);
 
-        localStorage.setItem("token", data.access); // <-- JWT returns "access"
+      if (!response.ok) {
+        alert(data.detail || "Login failed");
+        return;
+      }
+
+      localStorage.setItem("access", data.access);
+      navigate("/dashboard", { replace: true });
     };
 
     return (

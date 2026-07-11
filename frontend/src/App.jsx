@@ -1,17 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./screens/home";
 import Login from "./screens/login";
+import Dashboard from "./screens/dashboard";
+import ProtectedRoute from "./components/protected";
+
 export default function App() {
   return (
-    <div className="App">
-      {/* BrowserRouter wraps the routes */}
-      <BrowserRouter>
-        <Routes>
-          {/* Route defines the path and element */}
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/dashboard" element={ <ProtectedRoute> <Dashboard /></ProtectedRoute>}/>
+      </Routes>
+    </BrowserRouter>
   );
 }
